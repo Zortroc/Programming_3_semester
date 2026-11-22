@@ -2,14 +2,14 @@
 using System.Collections.Generic;
 using System.Net.Http.Headers;
 using Model;
+using System.Collections.ObjectModel;
 
 namespace BusinessLogic
 {
     
     public class Logic
     {
-        private List<Student> students = new List<Student>();
-
+        private ObservableCollection<Student> students = new ObservableCollection<Student>();
         public Logic()
         {
             AddStudent("Иванов Иван Иванович", "Прикладная информатика", "ГФ25-02Б");
@@ -81,36 +81,19 @@ namespace BusinessLogic
             });
         }
 
-        public void DeleteStudent(int studentNumber)
+        public void DeleteStudent(Student student)
         {
-            int index = studentNumber - 1;
-            if (index >= 0 &&
-                index < students.Count)
+            if (student == null)
             {
-                students.RemoveAt(index);
+                throw new Exception("Ошибка: выберите студента для удаления.");
             }
-            else
-            { 
-                throw new Exception("Неверный номер.");
-            }    
+
+            students.Remove(student);
         }
 
-        public List<string[]> ShowTableList()
+        public ObservableCollection<Student> ShowTableList()
         {
-            List<string[]> studentsList = new List<string[]>();
-
-            foreach (Student student in students)
-            {
-                studentsList.Add(
-                    new string[]
-                    {
-                        student.Name, 
-                        student.Speciality, 
-                        student.Group
-                    }
-                );
-            }
-            return studentsList;
+            return students;
         }
 
     }

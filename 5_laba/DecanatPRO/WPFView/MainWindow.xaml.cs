@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -28,21 +29,21 @@ namespace WPFView
             StudentViewModel viewModel = new StudentViewModel();
             DataContext = viewModel;
 
-            viewModel.PropertyChanged += (sender, e) =>
+            viewModel.PropertyChanged += ShowError;
+
+        }
+
+        private void ShowError(object sender, PropertyChangedEventArgs e) 
+        {
+            if (e.PropertyName == nameof(StudentViewModel.ErrorMessage))
             {
-                if (e.PropertyName == nameof(StudentViewModel.ErrorMessage))
+                StudentViewModel viewModel = (StudentViewModel)sender;
+
+                if (!string.IsNullOrEmpty(viewModel.ErrorMessage))
                 {
-                    if (!string.IsNullOrEmpty(viewModel.ErrorMessage))
-                    {
-                        MessageBox.Show(
-                            viewModel.ErrorMessage,
-                            "Ошибка",
-                            MessageBoxButton.OK,
-                            MessageBoxImage.Error
-                        );
-                    }
+                    MessageBox.Show(viewModel.ErrorMessage, "Ой-ой!", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
-            };
+            }
         }
     }
 }

@@ -7,18 +7,11 @@ namespace ViewModel
     {
         public event EventHandler CanExecuteChanged;
 
-        private event Action _execute;
-        private event Func<bool> _canExecute;
+        private Action _execute;
 
         public RelayCommand(Action Execute)
         {
             _execute = Execute;
-        }
-
-        public RelayCommand(Action Execute, Func<bool> CanExecute)
-        {
-            _execute = Execute;
-            _canExecute = CanExecute;
         }
 
         public void Execute(object parameter)
@@ -28,7 +21,7 @@ namespace ViewModel
 
         public bool CanExecute(object parameter)
         {
-            return _canExecute == null? true : _canExecute();
+            return true;
         }
     }
 }
