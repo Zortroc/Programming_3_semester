@@ -6,10 +6,15 @@ using System.Collections.ObjectModel;
 
 namespace BusinessLogic
 {
-    
+    /// <summary>
+    /// Содержит бизнес-логику управления списком студентов.
+    /// </summary>
     public class Logic
     {
         private ObservableCollection<Student> students = new ObservableCollection<Student>();
+        /// <summary>
+        /// Создаёт экземпляр бизнес-логики и заполняет список тестовыми студентами.
+        /// </summary>
         public Logic()
         {
             AddStudent("Иванов Иван Иванович", "Прикладная информатика", "ГФ25-02Б");
@@ -18,6 +23,14 @@ namespace BusinessLogic
             AddStudent("О Степан Сталинович", "Лечебное дело", "ЛД26-01Б");
             AddStudent("О Степан", "Лечебное дело", "ЛД26-01Б");
         }
+
+        /// <summary>
+        /// Проверяет введённые данные и добавляет нового студента в список.
+        /// </summary>
+        /// <param name="name">ФИО студента.</param>
+        /// <param name="speciality">Направление подготовки.</param>
+        /// <param name="group">Номер группы.</param>
+        /// <exception cref="Exception">Возникает, если данные не проходят проверку.</exception>
 
         public void AddStudent(string name, string speciality, string group)
         {
@@ -81,6 +94,12 @@ namespace BusinessLogic
             });
         }
 
+        /// <summary>
+        /// Удаляет студента из списка по его порядковому номеру.
+        /// </summary>
+        /// <param name="studentNumber">Порядковый номер студента, начиная с единицы.</param>
+        /// <exception cref="Exception">Возникает, если указан неверный номер.</exception>
+
         public void DeleteStudent(Student student)
         {
             if (student == null)
@@ -91,6 +110,11 @@ namespace BusinessLogic
             students.Remove(student);
         }
 
+
+        /// <summary>
+        /// Возвращает список студентов в виде массивов строк с их данными.
+        /// </summary>
+        /// <returns>Список данных студентов: ФИО, направление и группа.</returns>
         public ObservableCollection<Student> ShowTableList()
         {
             return students;

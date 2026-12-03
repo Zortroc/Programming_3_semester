@@ -22,6 +22,9 @@ namespace WPFView
     /// </summary>
     public partial class MainWindow : Window
     {
+        /// <summary>
+        ///  Создаёт главное окно и устанавливает модель представления.
+        /// </summary>
         public MainWindow()
         {
             InitializeComponent();

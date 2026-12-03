@@ -6,17 +6,41 @@ using System.ComponentModel;
 
 namespace ViewModel
 {
+    /// <summary>
+    /// Класс модели представления для управления данными студентов.
+    /// Обеспечивает взаимодействие интерфейса с бизнес-логикой.
+    /// </summary>
     public class StudentViewModel : INotifyPropertyChanged
     {
+        /// <summary>
+        /// Событие, уведомляющее интерфейс об изменении свойств.
+        /// </summary>
         public event PropertyChangedEventHandler PropertyChanged;
 
+        /// <summary>
+        /// Команда добавления нового студента.
+        /// </summary>
         public RelayCommand AddStudentCommand { get; set; }
+
+        /// <summary>
+        /// Команда удаления выбранного студента.
+        /// </summary>
         public RelayCommand DeleteStudentCommand { get; set; }
 
+        /// <summary>
+        /// Коллекция студентов, отображаемых в интерфейсе.
+        /// </summary>
         public ObservableCollection<Student> Students { get; set; }
 
+        /// <summary>
+        /// Объект для взаимодействия с бизнес-логикой.
+        /// </summary>
         private Logic _logic;
 
+        /// <summary>
+        /// Инициализирует команды, бизнес-логику
+        /// и загружает список студентов.
+        /// </summary>
         public StudentViewModel()
         {
             AddStudentCommand = new RelayCommand(AddNewStudent);
@@ -26,6 +50,9 @@ namespace ViewModel
             Students = _logic.ShowTableList();
         }
 
+        /// <summary>
+        /// Получает или устанавливает имя нового студента.
+        /// </summary>
         public string NewStudentName
         {
             get { return _newStudentName; }
@@ -35,8 +62,15 @@ namespace ViewModel
                 OnPropertyChanged(nameof(NewStudentName));
             }
         }
+
+        /// <summary>
+        /// Поле для хранения имени нового студента.
+        /// </summary>
         private string _newStudentName;
 
+        /// <summary>
+        /// Получает или устанавливает специальность нового студента.
+        /// </summary>
         public string NewStudentSpeciality
         {
             get { return _newStudentSpeciality; }
@@ -46,8 +80,15 @@ namespace ViewModel
                 OnPropertyChanged(nameof(NewStudentSpeciality));
             }
         }
+
+        /// <summary>
+        /// Поле для хранения специальности нового студента.
+        /// </summary>
         private string _newStudentSpeciality;
 
+        /// <summary>
+        /// Получает или устанавливает группу нового студента.
+        /// </summary>
         public string NewStudentGroup
         {
             get { return _newStudentGroup; }
@@ -57,8 +98,15 @@ namespace ViewModel
                 OnPropertyChanged(nameof(NewStudentGroup));
             }
         }
+
+        /// <summary>
+        /// Поле для хранения группы нового студента.
+        /// </summary>
         private string _newStudentGroup;
 
+        /// <summary>
+        /// Получает или устанавливает выбранного студента.
+        /// </summary>
         public Student CurrentStudent
         {
             get { return _currentStudent; }
@@ -68,8 +116,15 @@ namespace ViewModel
                 OnPropertyChanged(nameof(CurrentStudent));
             }
         }
+
+        /// <summary>
+        /// Поле для хранения выбранного студента.
+        /// </summary>
         private Student _currentStudent;
 
+        /// <summary>
+        /// Получает или устанавливает сообщение об ошибке.
+        /// </summary>
         public string ErrorMessage
         {
             get { return _errorMessage; }
@@ -79,8 +134,17 @@ namespace ViewModel
                 OnPropertyChanged(nameof(ErrorMessage));
             }
         }
+
+        /// <summary>
+        /// Поле для хранения сообщения об ошибке.
+        /// </summary>
         private string _errorMessage;
 
+        /// <summary>
+        /// Добавляет нового студента с указанным именем,
+        /// специальностью и группой.
+        /// При возникновении исключения сохраняет сообщение об ошибке.
+        /// </summary>
         private void AddNewStudent()
         {
             try
@@ -99,6 +163,10 @@ namespace ViewModel
             }
         }
 
+        /// <summary>
+        /// Удаляет выбранного студента и сбрасывает текущий выбор.
+        /// При возникновении исключения сохраняет сообщение об ошибке.
+        /// </summary>
         private void DeleteSelectedStudent()
         {
             try
@@ -113,9 +181,19 @@ namespace ViewModel
             }
         }
 
+        /// <summary>
+        /// Вызывает событие PropertyChanged для уведомления
+        /// интерфейса об изменении значения свойства.
+        /// </summary>
+        /// <param name="propertyName">
+        /// Название изменённого свойства.
+        /// </param>
         private void OnPropertyChanged(string propertyName)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            PropertyChanged?.Invoke(
+                this,
+                new PropertyChangedEventArgs(propertyName)
+            );
         }
     }
 }
