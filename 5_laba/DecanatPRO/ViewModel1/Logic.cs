@@ -1,18 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Net.Http.Headers;
 using Model;
 
 namespace BusinessLogic
 {
-    /// <summary>
-    /// Содержит бизнес-логику управления списком студентов.
-    /// </summary>
+    
     public class Logic
     {
         private List<Student> students = new List<Student>();
-        /// <summary>
-        /// Создаёт экземпляр бизнес-логики и заполняет список тестовыми студентами.
-        /// </summary>
+
         public Logic()
         {
             AddStudent("Иванов Иван Иванович", "Прикладная информатика", "ГФ25-02Б");
@@ -21,13 +18,7 @@ namespace BusinessLogic
             AddStudent("О Степан Сталинович", "Лечебное дело", "ЛД26-01Б");
             AddStudent("О Степан", "Лечебное дело", "ЛД26-01Б");
         }
-        /// <summary>
-        /// Проверяет введённые данные и добавляет нового студента в список.
-        /// </summary>
-        /// <param name="name">ФИО студента.</param>
-        /// <param name="speciality">Направление подготовки.</param>
-        /// <param name="group">Номер группы.</param>
-        /// <exception cref="Exception">Возникает, если данные не проходят проверку.</exception>
+
         public void AddStudent(string name, string speciality, string group)
         {
             string[] values = { name, speciality, group };
@@ -89,11 +80,7 @@ namespace BusinessLogic
                 Group = values[2]
             });
         }
-        /// <summary>
-        /// Удаляет студента из списка по его порядковому номеру.
-        /// </summary>
-        /// <param name="studentNumber">Порядковый номер студента, начиная с единицы.</param>
-        /// <exception cref="Exception">Возникает, если указан неверный номер.</exception>
+
         public void DeleteStudent(int studentNumber)
         {
             int index = studentNumber - 1;
@@ -107,10 +94,7 @@ namespace BusinessLogic
                 throw new Exception("Неверный номер.");
             }    
         }
-        /// <summary>
-        /// Возвращает список студентов в виде массивов строк с их данными.
-        /// </summary>
-        /// <returns>Список данных студентов: ФИО, направление и группа.</returns>
+
         public List<string[]> ShowTableList()
         {
             List<string[]> studentsList = new List<string[]>();
