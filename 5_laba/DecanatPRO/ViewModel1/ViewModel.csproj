@@ -46,11 +46,5 @@
     <Compile Include="RelayCommand.cs" />
     <Compile Include="StudentViewModel.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Model\Model.csproj">
-      <Project>{bb283197-03e9-4abc-a7f3-caabc2168de4}</Project>
-      <Name>Model</Name>
-    </ProjectReference>
-  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

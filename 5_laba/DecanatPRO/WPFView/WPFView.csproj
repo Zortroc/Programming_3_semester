@@ -95,12 +95,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\ViewModel1\ViewModel.csproj">
-      <Project>{1bebad2b-6b9c-4da1-a8d9-f4cb6c711773}</Project>
-      <Name>ViewModel</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="decanapro_image.jpg" />
   </ItemGroup>
   <ItemGroup>
